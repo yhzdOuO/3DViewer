@@ -1,0 +1,18 @@
+<RCC>
+    <qresource prefix="/simpleShaders">
+        <file>shader.frag</file>
+        <file>shader.vert</file>
+    </qresource>
+    <qresource prefix="/phongShaders">
+        <file>phong.frag</file>
+        <file>phong.vert</file>
+    </qresource>
+    <qresource prefix="/gridShaders">
+        <file>grid.vert</file>
+        <file>grid.frag</file>
+    </qresource>
+    <qresource prefix="/icon">
+        <file>icon/cubic-48.png</file>
+        <file>icon/cubic-96.png</file>
+    </qresource>
+</RCC>
