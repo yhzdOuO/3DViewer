@@ -36,4 +36,20 @@ public:
     void setCommonUniform(const CameraViewer& camera, const SceneObject& object, const Light& light) override;
 };
 
+class FlatShader: public Shader
+{
+public:
+    FlatShader();
+    void loadProgram() override;
+    void setCommonUniform(const CameraViewer& camera, const SceneObject& object, const Light& light) override;
+};
+
+class SimpleShader: public Shader
+{
+public:
+    SimpleShader();
+    void loadProgram() override;
+    void setCommonUniform(const CameraViewer& camera, const SceneObject& object, const Light& light) override;
+};
+
 #endif // SHADER_H

@@ -14,6 +14,7 @@ public:
     bool loadFromArray(QVector<float> v);
     /* device */
     bool upload(QOpenGLFunctions_3_3_Core* f);
+    bool uploadUnindexed(QOpenGLFunctions_3_3_Core *f);
     GLuint getVAO() const;
     GLuint getEBO() const;
     GLuint getIndicesSize() const;
@@ -22,7 +23,6 @@ public:
     void timeElapse(float dt);
     /* position */
     QMatrix4x4 getModel() const;
-
 private:
     Model model;
     ModelOnDevice modelOnDevice;

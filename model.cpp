@@ -3,18 +3,24 @@
 Model::Model() {}
 
 const Eigen::MatrixXf& Model::getVertices() const { return V; }
-const Eigen::MatrixXf& Model::getColors()   const { return C; }
+const Eigen::MatrixXf& Model::getColors() const { return C; }
 const Eigen::MatrixXf& Model::getVectorNormals() const { return VN; }
 const Eigen::MatrixXf& Model::getFaceNormals() const { return FN; }
 const Eigen::MatrixXf& Model::getTexcoord() const { return UV; }
 const Eigen::MatrixXi& Model::getIndices()  const { return F; }
 
 QVector<float> Model::getFlattenVertices() const { return flattenMatrix(V); }
-QVector<float> Model::getFlattenColors()   const { return flattenMatrix(C); }
+QVector<float> Model::getFlattenColors() const { return flattenMatrix(C); }
 QVector<float> Model::getFlattenVectorNormals() const { return flattenMatrix(VN); }
 QVector<float> Model::getFlattenFaceNormals() const { return flattenMatrix(FN); }
 QVector<float> Model::getFlattenTexcoord() const { return flattenMatrix(UV); }
 QVector<unsigned int>   Model::getFlattenIndices()  const { return flattenMatrix(F); }
+
+QVector<float> Model::getUnindexedVertices() const { return unindexVertices(V, F); }
+QVector<float> Model::getUnindexedColors() const { return unindexVertices(C, F); }
+QVector<float> Model::getUnindexedVectorNormals() const { return unindexVertices(VN, F); }
+QVector<float> Model::getUnindexedFaceNormals() const { return unindexFaces(FN, F); }
+QVector<float> Model::getUnindexedTexcoord() const { return unindexVertices(UV, F); }
 
 int Model::vectorNum() const
 {
@@ -115,6 +121,40 @@ QVector<unsigned int> Model::flattenMatrix(const Eigen::MatrixXi &matrix) const
         }
     }
     return flattened;
+}
+
+QVector<float> Model::unindexVertices(const Eigen::MatrixXf &vectors, const Eigen::MatrixXi &indices) const
+{
+    int faceNum = indices.rows();
+    int vertexNum = indices.cols();
+    int attriNum = vectors.cols();
+    int vaNum = vertexNum * attriNum;
+    QVector<float> unindexed(faceNum * vertexNum * attriNum);
+    for (int i = 0; i < faceNum; i++) {
+        for (int j = 0; j < vertexNum; j++) {
+            for (int k = 0; k < attriNum; k++) {
+                unindexed[i * vaNum + j * vertexNum + k] = vectors(indices(i, j), k);
+            }
+        }
+    }
+    return unindexed;
+}
+
+QVector<float> Model::unindexFaces(const Eigen::MatrixXf &faces, const Eigen::MatrixXi &indices) const
+{
+    int faceNum = indices.rows();
+    int vertexNum = indices.cols();
+    int attriNum = faces.cols();
+    int vaNum = vertexNum * attriNum;
+    QVector<float> unindexed(faceNum * vertexNum * attriNum);
+    for (int i = 0; i < faceNum; i++) {
+        for (int j = 0; j < vertexNum; j++) {
+            for (int k = 0; k < attriNum; k++) {
+                unindexed[i * vaNum + j * vertexNum + k] = faces(i, k);
+            }
+        }
+    }
+    return unindexed;
 }
 
 void Model::normalizeVertices()

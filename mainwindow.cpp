@@ -61,7 +61,7 @@ void MainWindow::on_actionOpenFile_triggered()
     QString fileName = QFileDialog::getOpenFileName(
         this,
         tr("open a file."),
-        "E:/code/resource/model/bunny/bunny/reconstruction",
+        "C:/",
         tr("model(*.obj *ply);;All files(*.*)"));
     qDebug() << ui->openGLWidget->loadObject(fileName);
 }

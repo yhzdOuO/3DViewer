@@ -1,11 +1,8 @@
 #version 330 core
 layout(location = 0) in vec3 aPos;
-layout(location = 3) in vec3 aColor;
-
-uniform mat4 mvp;
+uniform mat4 MVP;
 
 out vec3 ourColor;
 void main() {
-    gl_Position = mvp * vec4(aPos, 1.0);
-    ourColor = aColor;
+    gl_Position = MVP * vec4(aPos, 1.0);
 }

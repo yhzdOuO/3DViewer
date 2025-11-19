@@ -32,6 +32,12 @@ bool SceneObject::upload(QOpenGLFunctions_3_3_Core *f)
     return true;
 }
 
+bool SceneObject::uploadUnindexed(QOpenGLFunctions_3_3_Core *f)
+{
+    modelOnDevice.uploadUnindexed(f);
+    return true;
+}
+
 GLuint SceneObject::getVAO() const
 {
     return modelOnDevice.getVAO();

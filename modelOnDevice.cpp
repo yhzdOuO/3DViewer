@@ -49,6 +49,21 @@ void ModelOnDevice::upload(QOpenGLFunctions_3_3_Core* f)
     f->glBindVertexArray(0);
 }
 
+void ModelOnDevice::uploadUnindexed(QOpenGLFunctions_3_3_Core* f)
+{
+    clean(f);
+    f->glGenVertexArrays(1, &VAO); //需要防止重入
+    f->glBindVertexArray(VAO);
+
+    uploadAttribute(f, ATTR_POSITION, model->getUnindexedVertices(), 3);
+    uploadAttribute(f, ATTR_NORMAL, model->getUnindexedVectorNormals(), 3);
+    uploadAttribute(f, ATTR_FACE_NORMAL, model->getUnindexedFaceNormals(), 3);
+    uploadAttribute(f, ATTR_COLOR, model->getUnindexedColors(), 3);
+    uploadAttribute(f, ATTR_TEXCOORD, model->getUnindexedTexcoord(), 2);
+
+    f->glBindVertexArray(0);
+}
+
 GLuint ModelOnDevice::getVAO() const
 {
     return VAO;

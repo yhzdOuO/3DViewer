@@ -15,4 +15,8 @@
         <file>icon/cubic-48.png</file>
         <file>icon/cubic-96.png</file>
     </qresource>
+    <qresource prefix="/flatShaders">
+        <file>flat.frag</file>
+        <file>flat.vert</file>
+    </qresource>
 </RCC>

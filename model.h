@@ -26,6 +26,12 @@ public:
     QVector<float> getFlattenTexcoord() const;
     QVector<unsigned int> getFlattenIndices() const;
 
+    QVector<float> getUnindexedVertices() const;
+    QVector<float> getUnindexedColors() const;
+    QVector<float> getUnindexedVectorNormals() const;
+    QVector<float> getUnindexedFaceNormals() const;
+    QVector<float> getUnindexedTexcoord() const;
+
     // 数据状态
     int vectorNum() const;
     int faceNum() const;
@@ -41,6 +47,8 @@ private:
 
     QVector<float> flattenMatrix(const Eigen::MatrixXf &vectors) const;
     QVector<unsigned int> flattenMatrix(const Eigen::MatrixXi &vectors) const;
+    QVector<float> unindexVertices(const Eigen::MatrixXf &vectors, const Eigen::MatrixXi &indices) const;
+    QVector<float> unindexFaces(const Eigen::MatrixXf &vectors, const Eigen::MatrixXi &indices) const;
     void normalizeVertices();
     void test();
 };

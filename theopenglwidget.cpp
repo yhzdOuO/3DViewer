@@ -33,7 +33,7 @@ bool THEOpenGLWidget::loadObject(QString &path)
     }
 
     if (success) {
-        success = success && object.upload(this);
+        success = success && object.uploadUnindexed(this);
     }
     doneCurrent();
     return success;
@@ -46,6 +46,8 @@ void THEOpenGLWidget::initializeGL()
 
     phongShader.loadProgram();
     gridShader.loadProgram();
+    simpleShader.loadProgram();
+    flatShader.loadProgram();
 
     makeCurrent();
     float groundSize = 2.51f;
@@ -74,10 +76,20 @@ void THEOpenGLWidget::paintGL()
     glClearColor(0.9f, 0.9f, 0.9f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    phongShader.use();
+    //glDisable(GL_CULL_FACE);
+    flatShader.use();
     glBindVertexArray(object.getVAO());
-    phongShader.setCommonUniform(camera, object, light);
-    glDrawElements(GL_TRIANGLES, object.getIndicesSize(), GL_UNSIGNED_INT, 0);
+    flatShader.setCommonUniform(camera, object, light);
+    //glDrawElements(GL_TRIANGLES, object.getIndicesSize(), GL_UNSIGNED_INT, 0);
+    glDrawArrays(GL_TRIANGLES, 0, object.getIndicesSize()); //count是数组中元素的个数=参与绘制的顶点数
+
+    // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    // simpleShader.use();
+    // glBindVertexArray(object.getVAO());
+    // simpleShader.setCommonUniform(camera, object, light);
+    // //glDrawElements(GL_TRIANGLES, object.getIndicesSize(), GL_UNSIGNED_INT, 0);
+    // glDrawArrays(GL_TRIANGLES, 0, object.getIndicesSize()); //count是数组中元素的个数=参与绘制的顶点数
+    // glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
     // 绘制透明物体
     glEnable(GL_BLEND);

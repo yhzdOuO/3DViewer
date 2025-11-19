@@ -83,8 +83,7 @@ void CameraMouseController::mouseMoveEvent(QMouseEvent *event)
     else if (press == Qt::RightButton) {
         float baseSpeed = 3;
         // camera反向运动
-        QVector3D movementInScreen = {-dx, -dy, 0};
-        curr.center = last.center + baseSpeed * sensitivity * last.getCameraCoordinate().map(movementInScreen); //curr->last
+        curr.center = last.center + baseSpeed * sensitivity * (-dx * last.right() + -dy * last.up()); //curr->last
     }
     camera->setPose(curr);
 }

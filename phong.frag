@@ -13,9 +13,11 @@ vec3 phong() {
     vec3 v = normalize( -eyePosition );
     vec3 n = normalize( eyeNormal );
     vec3 h = normalize( l + v );
-    return ka * 0.2 +
-            lightIdensity * ( kd * max( dot( l, n ), 0.0f ) +
-            ks * pow( max( dot( h, n ), 0.0f ), shininess ) );
+    return lightIdensity * (
+                ka
+            + kd * max( dot( l, n ), 0.0f )
+            + ks * pow( max( dot( h, n ), 0.0f ), shininess )
+                );
 }
 
 void main() {

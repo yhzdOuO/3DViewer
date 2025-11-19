@@ -41,6 +41,8 @@ private:
     Light light;
     PhongShader phongShader;
     GridShader gridShader;
+    SimpleShader simpleShader;
+    FlatShader flatShader;
 
 signals:
 };

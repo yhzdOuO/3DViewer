@@ -12,6 +12,7 @@ public:
     void clean(QOpenGLFunctions_3_3_Core* f);
     void bind(Model* model);
     void upload(QOpenGLFunctions_3_3_Core* f);
+    void uploadUnindexed(QOpenGLFunctions_3_3_Core *f);
     GLuint getVAO() const;
     GLuint getEBO() const;
 
