@@ -19,9 +19,9 @@ void PhongShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void PhongShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
+void PhongShader::setCommonUniform(const Camera &camera, const Object &object, const Light &light)
 {
-    QMatrix4x4 model = object.getModel();
+    QMatrix4x4 model = object.getModelMatrix();
     QMatrix4x4 view = camera.getViewMatrix();
     QMatrix4x4 projection = camera.getProjectionMatrix();
 
@@ -52,9 +52,9 @@ void GridShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void GridShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
+void GridShader::setCommonUniform(const Camera &camera, const Object &object, const Light &light)
 {
-    QMatrix4x4 model = object.getModel();
+    QMatrix4x4 model = object.getModelMatrix();
     QMatrix4x4 view = camera.getViewMatrix();
     QMatrix4x4 projection = camera.getProjectionMatrix();
     QMatrix4x4 MVP = projection * model * view;
@@ -77,9 +77,9 @@ void FlatShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void FlatShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
+void FlatShader::setCommonUniform(const Camera &camera, const Object &object, const Light &light)
 {
-    QMatrix4x4 model = object.getModel();
+    QMatrix4x4 model = object.getModelMatrix();
     QMatrix4x4 view = camera.getViewMatrix();
     QMatrix4x4 projection = camera.getProjectionMatrix();
 
@@ -113,9 +113,9 @@ void SimpleShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void SimpleShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
+void SimpleShader::setCommonUniform(const Camera &camera, const Object &object, const Light &light)
 {
-    QMatrix4x4 model = object.getModel();
+    QMatrix4x4 model = object.getModelMatrix();
     QMatrix4x4 view = camera.getViewMatrix();
     QMatrix4x4 projection = camera.getProjectionMatrix();
 

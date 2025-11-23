@@ -1,25 +1,33 @@
-#include "modelAnimator.h"
+#include "objectAnimator.h"
 
-ModelAnimator::ModelAnimator() :
+ObjectAnimator::ObjectAnimator() :
     type(None),
     elapse(0),
     pose(nullptr){}
 
 
-void ModelAnimator::setAnimation(modelAnimationType type)
+void ObjectAnimator::setAnimation(modelAnimationType type)
 {
+    if (type == None) isRunning = false;
+    else isRunning = true;
     this->type = type;
     reset();
 }
 
-void ModelAnimator::timeElapse(float dt)
+bool ObjectAnimator::pause()
 {
-    if (type == None) {
+    isRunning = !isRunning;
+    return isRunning;
+}
+
+void ObjectAnimator::timeElapse(float dt)
+{
+    if (type == None || isRunning == false) {
         return;
     }
 
     elapse += dt;
-    ModelPose pose;
+    ObjectPose pose;
     if (type == Hover) {
         pose.height = 0.2 * ((2 * hover(elapse, 6000) - 1) + 1);
     }
@@ -41,18 +49,18 @@ void ModelAnimator::timeElapse(float dt)
     this->pose->setPose(pose);
 }
 
-void ModelAnimator::bind(ModelPose *pose)
+void ObjectAnimator::bind(ObjectPose *pose)
 {
     this->pose = pose;
 }
 
-void ModelAnimator::reset()
+void ObjectAnimator::reset()
 {
     elapse = 0;
     this->pose->setPose(0, 0);
 }
 
-float ModelAnimator::evaluateProgress(float t)
+float ObjectAnimator::evaluateProgress(float t)
 {
     float animationSpeed = 1;
     float x;
@@ -75,23 +83,23 @@ float ModelAnimator::evaluateProgress(float t)
 }
 
 /* 以下均输出[0, 1] */
-float ModelAnimator::jump(float t, float T)
+float ObjectAnimator::jump(float t, float T)
 {
     t = t / T - floor(t / T); // t mod T
     return 4 * t * (1 - t);
 }
 
-float ModelAnimator::hover(float t, float T)
+float ObjectAnimator::hover(float t, float T)
 {
     return (qSin(2 * M_PI * t / T) + 1) / 2;
 }
 
-float ModelAnimator::swing(float t, float T)
+float ObjectAnimator::swing(float t, float T)
 {
     return (qSin(2 * M_PI * t / T) + 1) / 2;
 }
 
-float ModelAnimator::rotate(float t, float T)
+float ObjectAnimator::rotate(float t, float T)
 {
     t = t / T - floor(t / T); // 占一个周期的比例
     return t;

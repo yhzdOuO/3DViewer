@@ -19,11 +19,12 @@ SOURCES += \
     light.cpp \
     main.cpp \
     mainwindow.cpp \
-    model.cpp \
-    modelAnimator.cpp \
-    modelOnDevice.cpp \
+    mesh.cpp \
+    meshBuffer.cpp \
+    meshLoader.cpp \
+    object.cpp \
+    objectAnimator.cpp \
     render.cpp \
-    sceneObject.cpp \
     shader.cpp \
     theopenglwidget.cpp
 
@@ -36,11 +37,12 @@ HEADERS += \
     cameraProjection.h \
     light.h \
     mainwindow.h \
-    model.h \
-    modelAnimator.h \
-    modelOnDevice.h \
+    mesh.h \
+    meshBuffer.h \
+    meshLoader.h \
+    object.h \
+    objectAnimator.h \
     render.h \
-    sceneObject.h \
     shader.h \
     theopenglwidget.h
 

@@ -7,6 +7,11 @@ CameraProjection::CameraProjection() {
     farPlane = 30;
 }
 
+void CameraProjection::setProjectionMode(ProjectionMode mode)
+{
+    this->mode = mode;
+}
+
 void CameraProjection::setVerticalAngle(float verticalAngle)
 {
     this->verticalAngle = verticalAngle;

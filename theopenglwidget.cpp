@@ -1,7 +1,7 @@
 #include "theopenglwidget.h"
 
 THEOpenGLWidget::THEOpenGLWidget(QWidget *parent)
-    : QOpenGLWidget{parent}, camera(), object(), ground()
+    : QOpenGLWidget{parent}, loader(this), camera(), object(), ground()
 {
     camera.setViewportSize(width(), height());
     connect(&timer, &QTimer::timeout, this, &THEOpenGLWidget::frameTimeOut);
@@ -13,29 +13,19 @@ Camera &THEOpenGLWidget::getCameraViewer()
     return camera;
 }
 
-SceneObject &THEOpenGLWidget::getSceneObject()
+Object &THEOpenGLWidget::getSceneObject()
 {
     return object;
 }
 
 bool THEOpenGLWidget::loadObject(QString &path)
 {
-    makeCurrent();
-    bool success;
-    if (path.endsWith(".ply")) {
-        success = object.loadFromPLY(path);
-    }
-    else if (path.endsWith(".obj")) {
-        success = object.loadFromOBJ(path);
-    }
-    else {
-        success = false;
-    }
-
+    bool success = object.mesh().loadFromPath(path);
     if (success) {
-        success = success && object.uploadUnindexed(this);
+        makeCurrent();
+        loader.upload(object, true);
+        doneCurrent();
     }
-    doneCurrent();
     return success;
 }
 
@@ -49,7 +39,7 @@ void THEOpenGLWidget::initializeGL()
     simpleShader.loadProgram();
     flatShader.loadProgram();
 
-    makeCurrent();
+
     float groundSize = 2.51f;
     QVector<float> verts = {
         -groundSize, -groundSize, 0,
@@ -60,8 +50,10 @@ void THEOpenGLWidget::initializeGL()
         groundSize,  groundSize, 0,
         -groundSize,  groundSize, 0,
     };
-    ground.loadFromArray(verts);
-    ground.upload(this);
+
+    makeCurrent();
+    ground.mesh().loadFromArray(verts);
+    loader.upload(ground, false);
     doneCurrent();
 }
 
@@ -78,10 +70,10 @@ void THEOpenGLWidget::paintGL()
 
     //glDisable(GL_CULL_FACE);
     flatShader.use();
-    glBindVertexArray(object.getVAO());
+    glBindVertexArray(object.buffer().getVAO());
     flatShader.setCommonUniform(camera, object, light);
     //glDrawElements(GL_TRIANGLES, object.getIndicesSize(), GL_UNSIGNED_INT, 0);
-    glDrawArrays(GL_TRIANGLES, 0, object.getIndicesSize()); //count是数组中元素的个数=参与绘制的顶点数
+    glDrawArrays(GL_TRIANGLES, 0, object.mesh().faceNum() * 3); //count是数组中元素的个数=参与绘制的顶点数
 
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     // simpleShader.use();
@@ -97,10 +89,11 @@ void THEOpenGLWidget::paintGL()
     glDepthMask(GL_FALSE);
 
     gridShader.use();
-    glBindVertexArray(ground.getVAO());
+    glBindVertexArray(ground.buffer().getVAO());
     gridShader.setCommonUniform(camera, ground, light);
-    glDrawElements(GL_TRIANGLES, ground.getIndicesSize(), GL_UNSIGNED_INT, 0);
-
+    glDrawElements(GL_TRIANGLES, ground.mesh().faceNum() * 3, GL_UNSIGNED_INT, 0);
+    // 用什么样的方式解释这段数组，用unsigned int的方式解释，drawarray因为所有属性都设置过类型，而EBO没有设置
+    // 数组长度/3就是绘制的面的个数
     glDepthMask(GL_TRUE);
     // 绘制结束
     glBindVertexArray(0);
@@ -117,6 +110,6 @@ void THEOpenGLWidget::frameTimeOut()
 {
     int dt = timer.interval();
     camera.timeElapse(dt);
-    object.timeElapse(dt);
+    object.animator().timeElapse(dt);
     update();
 }

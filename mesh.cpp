@@ -1,0 +1,132 @@
+#include "mesh.h"
+
+Mesh::Mesh() {}
+
+const Eigen::MatrixXf& Mesh::getVertices() const { return V; }
+const Eigen::MatrixXf& Mesh::getColors() const { return C; }
+const Eigen::MatrixXf& Mesh::getVectorNormals() const { return VN; }
+const Eigen::MatrixXf& Mesh::getFaceNormals() const { return FN; }
+const Eigen::MatrixXf& Mesh::getTexcoord() const { return UV; }
+const Eigen::MatrixXi& Mesh::getIndices()  const { return F; }
+
+int Mesh::vectorNum() const { return V.size(); }
+
+int Mesh::faceNum() const { return F.rows(); }
+
+bool Mesh::loadFromPath(const QString &path)
+{
+    bool success = false;
+    if (path.endsWith(".ply")) {
+        success = loadFromPLY(path);
+    }
+    else if (path.endsWith(".obj")) {
+        success = loadFromOBJ(path);
+    }
+    return success;
+}
+
+bool Mesh::loadFromOBJ(const QString &path)
+{
+    Eigen::MatrixXf rawV;
+    Eigen::MatrixXi rawF;
+    bool success = igl::readOBJ(path.toStdString(), rawV, rawF);
+    if (success) {
+        V = rawV.leftCols(3);
+        F = rawF;
+        // 矫正变为[z x y]
+        V.col(1).swap(V.col(2));
+        V.col(0).swap(V.col(1));
+        normalizeVertices();
+        igl::per_face_normals(V, F, FN);
+        igl::per_vertex_normals(V, F, VN);
+    }
+    return success;
+}
+
+bool Mesh::loadFromPLY(const QString &path)
+{
+    Eigen::MatrixXf rawV;
+    Eigen::MatrixXi rawF;
+    bool success = igl::readPLY(path.toStdString(), rawV, rawF);
+    if (success) {
+        V = rawV.leftCols(3);
+        F = rawF;
+        // 矫正变为[z x y]
+        V.col(1).swap(V.col(2));
+        V.col(0).swap(V.col(1));
+        normalizeVertices();
+        igl::per_face_normals(V, F, FN);
+        igl::per_vertex_normals(V, F, VN);
+    }
+    return success;
+}
+
+bool Mesh::loadFromArray(const QVector<float> v)
+{
+    int len = v.size();
+    if (len == 0 || len % 3 != 0) {
+        return false;
+    }
+    int vnum = len / 3;
+    int fnum = vnum / 3;
+    V.resize(vnum, 3);
+    F.resize(fnum, 3);
+    for (int i = 0; i < vnum; i++) {
+        for (int j = 0; j < 3; j++) {
+            V(i, j) = v[i * 3 + j];
+        }
+    }
+    for (int i = 0; i < fnum; i++) {
+        for (int j = 0; j < 3; j++) {
+            F(i, j) = i * 3 + j;
+        }
+    }
+    //normalizeVertices();
+    igl::per_face_normals(V, F, FN);
+    igl::per_vertex_normals(V, F, VN);
+    return true;
+}
+
+void Mesh::normalizeVertices()
+{
+    // AABB = Axis-Aligned Bounding Box
+    Eigen::Vector3f min(1e9,1e9,1e9), max(-1e9,-1e9,-1e9);
+    for (int i = 0; i < 3; i++) {
+        max[i] = V.col(i).maxCoeff();
+        min[i] = V.col(i).minCoeff();
+    }
+    Eigen::Vector3f translate = -(min + max) / 2;
+    translate.z() = -min.z(); // 移动到0
+    float scale = 1.0f / (max - min).maxCoeff();
+    V.rowwise() += translate.transpose();
+    V *= scale;
+}
+
+void Mesh::test()
+{
+    // 顶点坐标
+    V.resize(5, 3);
+    V <<0.0f,  0.0f,  0.5f,
+        0.5f,  0.0f, -0.5f,
+        0.0f,  0.5f, -0.5f,
+        -0.5f, 0.0f, -0.5f,
+        0.0f, -0.5f, -0.5f;
+
+    // 顶点颜色
+    C.resize(5, 3);
+    C <<1.0f, 1.0f, 1.0f,
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f,
+        1.0f, 1.0f, 0.0f;
+
+    F.resize(6, 3);
+    F <<0, 1, 2,
+        0, 2, 3,
+        0, 3, 4,
+        0, 4, 1,
+        1, 2, 4,
+        2, 3, 4;
+}
+
+

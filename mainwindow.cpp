@@ -69,30 +69,136 @@ void MainWindow::on_actionOpenFile_triggered()
 
 void MainWindow::on_actionModelSpin_triggered()
 {
-    ui->openGLWidget->getSceneObject().setAnimation(ModelAnimator::Spin);
+    ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::Spin);
 }
 
 
 void MainWindow::on_actionModelSwing_triggered()
 {
-    ui->openGLWidget->getSceneObject().setAnimation(ModelAnimator::Swing);
+    ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::Swing);
 }
 
 
 void MainWindow::on_actionModelJumpAndRotate_triggered()
 {
-    ui->openGLWidget->getSceneObject().setAnimation(ModelAnimator::JumpAndRotate);
+    ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::JumpAndRotate);
 }
 
 
 void MainWindow::on_actionModelHover_triggered()
 {
-    ui->openGLWidget->getSceneObject().setAnimation(ModelAnimator::Hover);
+    ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::Hover);
 }
 
 
 void MainWindow::on_actionModelNone_triggered()
 {
-    ui->openGLWidget->getSceneObject().setAnimation(ModelAnimator::None);
+    ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::None);
+}
+
+
+void MainWindow::on_comboBoxViewMode_currentIndexChanged(int index)
+{
+    switch(index) {
+    case 1:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveForward);
+        break;
+
+    case 2:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveBack);
+        break;
+
+    case 3:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveUp);
+        break;
+
+    case 4:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveDown);
+        break;
+
+    case 5:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveLeft);
+        break;
+
+    case 6:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveRight);
+        break;
+
+    case 0:
+    default:
+        ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::Reset);
+        break;
+    }
+}
+
+
+void MainWindow::on_pushButtonViewModeReset_clicked()
+{
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::Reset);
+    ui->comboBoxViewMode->setCurrentIndex(0);
+}
+
+
+void MainWindow::on_radioButtonPersMode_clicked()
+{
+    ui->openGLWidget->getCameraViewer().setProjectionMode(CameraProjection::ProjectionMode::Perspective);
+}
+
+
+void MainWindow::on_radioButtonOrthoMode_clicked()
+{
+    ui->openGLWidget->getCameraViewer().setProjectionMode(CameraProjection::ProjectionMode::Orthogonal);
+}
+
+
+void MainWindow::on_horizontalSliderVerticalAngle_valueChanged(int value)
+{
+    ui->openGLWidget->getCameraViewer().setVerticalAngle(value);
+    ui->spinBoxVerticalAngle->setValue(value);
+}
+
+
+void MainWindow::on_spinBoxVerticalAngle_valueChanged(int arg1)
+{
+    ui->openGLWidget->getCameraViewer().setVerticalAngle(arg1);
+    ui->horizontalSliderVerticalAngle->setValue(arg1);
+}
+
+
+void MainWindow::on_comboBoxModelAnimation_currentIndexChanged(int index)
+{
+    switch(index) {
+    case 1:
+        ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::Spin);
+        break;
+
+    case 2:
+        ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::Swing);
+        break;
+
+    case 3:
+        ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::JumpAndRotate);
+        break;
+
+    case 4:
+        ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::Hover);
+        break;
+
+    case 0:
+    default:
+        ui->openGLWidget->getSceneObject().animator().setAnimation(ObjectAnimator::None);
+        break;
+    }
+}
+
+
+void MainWindow::on_pushButtonModelAnimationController_clicked()
+{
+    bool isRunning = ui->openGLWidget->getSceneObject().animator().pause();
+    if (isRunning) {
+        ui->pushButtonModelAnimationController->setText(QString("暂停"));
+    } else {
+        ui->pushButtonModelAnimationController->setText(QString("播放"));
+    }
 }
 

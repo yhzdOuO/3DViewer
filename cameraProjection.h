@@ -9,7 +9,15 @@
 class CameraProjection
 {
 public:
+    /* 投影模式 */
+    enum class ProjectionMode {
+        Perspective,
+        Orthogonal
+    };
+
+public:
     CameraProjection();
+    void setProjectionMode(ProjectionMode mode);
     /* 操作width和height */
     void setVerticalAngle(float verticalAngle);
     void setAspectRatio(float aspectRatio);
@@ -20,6 +28,7 @@ public:
 private:
     /* 相机属性 */
     float verticalAngle, aspectRatio, nearPlane, farPlane;
+    ProjectionMode mode;
 };
 
 #endif // CAMERAPROJECTION_H

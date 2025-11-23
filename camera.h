@@ -9,6 +9,8 @@ class Camera
 {
 public:
     Camera();
+    void setProjectionMode(enum CameraProjection::ProjectionMode mode);
+    void setVerticalAngle(float angle);
     void setViewportSize(int width, int height);
     QMatrix4x4 getViewMatrix() const;
     QMatrix4x4 getProjectionMatrix() const;
@@ -17,7 +19,7 @@ public:
     void timeElapse(int t);
 
 private:
-    CameraProjection Projection;
+    CameraProjection projection;
     CameraPose pose;
     CameraAnimator animator;
     CameraMouseController mouse;

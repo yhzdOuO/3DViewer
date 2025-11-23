@@ -45,6 +45,22 @@ private slots:
 
     void on_actionModelNone_triggered();
 
+    void on_comboBoxViewMode_currentIndexChanged(int index);
+
+    void on_pushButtonViewModeReset_clicked();
+
+    void on_radioButtonPersMode_clicked();
+
+    void on_radioButtonOrthoMode_clicked();
+
+    void on_horizontalSliderVerticalAngle_valueChanged(int value);
+
+    void on_spinBoxVerticalAngle_valueChanged(int arg1);
+
+    void on_comboBoxModelAnimation_currentIndexChanged(int index);
+
+    void on_pushButtonModelAnimationController_clicked();
+
 private:
     Ui::MainWindow *ui;
 };

@@ -1,13 +1,13 @@
-#ifndef MODELANIMATOR_H
-#define MODELANIMATOR_H
+#ifndef OBJECTANIMATOR_H
+#define OBJECTANIMATOR_H
 
 #include <QMatrix4x4>
 #include <QVector3D>
 
-class ModelPose {
+class ObjectPose {
 public:
     float yaw, height;
-    void setPose(const ModelPose& pose) {
+    void setPose(const ObjectPose& pose) {
         yaw = pose.yaw;
         height = pose.height;
     }
@@ -17,20 +17,22 @@ public:
     }
 };
 
-class ModelAnimator
+class ObjectAnimator
 {
 public:
     enum modelAnimationType {None, Hover, JumpAndRotate, Spin, Swing};
-    ModelAnimator();
+    ObjectAnimator();
     void setAnimation(modelAnimationType type);
+    bool pause();
     void timeElapse(float dt);
-    void bind(ModelPose* pose);
+    void bind(ObjectPose* pose);
 private:
     /* 动画属性 */
-    modelAnimationType type;
-    float elapse;
+    modelAnimationType type = None;
+    float elapse = 0;
+    bool isRunning = false;
     /* 位置属性 */
-    ModelPose* pose;
+    ObjectPose* pose;
 
     void reset();
     float evaluateProgress(float t);
@@ -40,4 +42,4 @@ private:
     float rotate(float t, float T);
 };
 
-#endif // MODELANIMATOR_H
+#endif // OBJECTANIMATOR_H

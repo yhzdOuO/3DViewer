@@ -119,6 +119,11 @@
                  <widget class="QComboBox" name="comboBoxViewMode">
                   <item>
                    <property name="text">
+                    <string>初始</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
                     <string>前面</string>
                    </property>
                   </item>
@@ -172,6 +177,9 @@
                   <property name="text">
                    <string>透视投影</string>
                   </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
                  </widget>
                 </item>
                 <item>
@@ -215,6 +223,18 @@
                  </property>
                  <item>
                   <widget class="QSlider" name="horizontalSliderVerticalAngle">
+                   <property name="minimum">
+                    <number>10</number>
+                   </property>
+                   <property name="maximum">
+                    <number>80</number>
+                   </property>
+                   <property name="value">
+                    <number>45</number>
+                   </property>
+                   <property name="sliderPosition">
+                    <number>45</number>
+                   </property>
                    <property name="orientation">
                     <enum>Qt::Horizontal</enum>
                    </property>
@@ -226,10 +246,13 @@
                     <bool>true</bool>
                    </property>
                    <property name="minimum">
-                    <number>1</number>
+                    <number>10</number>
                    </property>
                    <property name="maximum">
-                    <number>100</number>
+                    <number>80</number>
+                   </property>
+                   <property name="value">
+                    <number>45</number>
                    </property>
                   </widget>
                  </item>
@@ -335,12 +358,18 @@
                   <property name="text">
                    <string>Phong</string>
                   </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
                  </widget>
                 </item>
                 <item>
                  <widget class="QRadioButton" name="radioButtonFlat">
                   <property name="text">
                    <string>Flat</string>
+                  </property>
+                  <property name="checked">
+                   <bool>false</bool>
                   </property>
                  </widget>
                 </item>

@@ -9,7 +9,8 @@
 #include <QTimer>
 
 #include "camera.h"
-#include "sceneObject.h"
+#include "object.h"
+#include "meshLoader.h"
 #include "light.h"
 #include "shader.h"
 
@@ -19,7 +20,7 @@ class THEOpenGLWidget : public QOpenGLWidget, public QOpenGLFunctions_3_3_Core
 public:
     explicit THEOpenGLWidget(QWidget *parent = nullptr);
     Camera& getCameraViewer();
-    SceneObject& getSceneObject();
+    Object& getSceneObject();
 
     bool loadObject(QString& path);
 
@@ -36,8 +37,10 @@ private:
     QOpenGLShaderProgram shaderProgram;
 
     QTimer timer;
+    MeshLoader loader;
+
     Camera camera;
-    SceneObject object, ground;
+    Object object, ground;
     Light light;
     PhongShader phongShader;
     GridShader gridShader;
