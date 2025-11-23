@@ -8,7 +8,7 @@
 #include <QMouseEvent>
 #include <QTimer>
 
-#include "cameraviewer.h"
+#include "camera.h"
 #include "sceneObject.h"
 #include "light.h"
 #include "shader.h"
@@ -18,7 +18,7 @@ class THEOpenGLWidget : public QOpenGLWidget, public QOpenGLFunctions_3_3_Core
     Q_OBJECT
 public:
     explicit THEOpenGLWidget(QWidget *parent = nullptr);
-    CameraViewer& getCameraViewer();
+    Camera& getCameraViewer();
     SceneObject& getSceneObject();
 
     bool loadObject(QString& path);
@@ -36,7 +36,7 @@ private:
     QOpenGLShaderProgram shaderProgram;
 
     QTimer timer;
-    CameraViewer camera;
+    Camera camera;
     SceneObject object, ground;
     Light light;
     PhongShader phongShader;

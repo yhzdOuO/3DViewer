@@ -12,10 +12,10 @@ CONFIG += c++17
 SOURCES += \
     animation.cpp \
     camera.cpp \
+    cameraAnimator.cpp \
+    cameraMouseCtrl.cpp \
     cameraPose.cpp \
-    cameraanimator.cpp \
-    cameracontroller.cpp \
-    cameraviewer.cpp \
+    cameraProjection.cpp \
     light.cpp \
     main.cpp \
     mainwindow.cpp \
@@ -30,10 +30,10 @@ SOURCES += \
 HEADERS += \
     animation.h \
     camera.h \
+    cameraAnimator.h \
+    cameraMouseCtrl.h \
     cameraPose.h \
-    cameraanimator.h \
-    cameracontroller.h \
-    cameraviewer.h \
+    cameraProjection.h \
     light.h \
     mainwindow.h \
     model.h \

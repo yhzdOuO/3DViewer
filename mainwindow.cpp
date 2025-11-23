@@ -16,43 +16,43 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_actionCameraReset_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::reset);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::Reset);
 }
 
 
 void MainWindow::on_actionCameraDown_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::persDown);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveDown);
 }
 
 
 void MainWindow::on_actionCameraUp_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::persUp);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveUp);
 }
 
 
 void MainWindow::on_actionCameraBack_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::persBack);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveBack);
 }
 
 
 void MainWindow::on_actionCameraLeft_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::persLeft);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveLeft);
 }
 
 
 void MainWindow::on_actionCameraRight_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::persRight);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveRight);
 }
 
 
 void MainWindow::on_actionCameraForward_triggered()
 {
-    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::persForward);
+    ui->openGLWidget->getCameraViewer().setAnimation(CameraAnimator::AnimationType::PerspectiveForward);
 }
 
 

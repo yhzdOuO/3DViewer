@@ -19,11 +19,11 @@ void PhongShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void PhongShader::setCommonUniform(const CameraViewer &camera, const SceneObject &object, const Light &light)
+void PhongShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
 {
     QMatrix4x4 model = object.getModel();
-    QMatrix4x4 view = camera.getView();
-    QMatrix4x4 projection = camera.getProjection();
+    QMatrix4x4 view = camera.getViewMatrix();
+    QMatrix4x4 projection = camera.getProjectionMatrix();
 
     QMatrix4x4 modelView = view * model;
     QMatrix4x4 MVP = projection * modelView;
@@ -52,11 +52,11 @@ void GridShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void GridShader::setCommonUniform(const CameraViewer &camera, const SceneObject &object, const Light &light)
+void GridShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
 {
     QMatrix4x4 model = object.getModel();
-    QMatrix4x4 view = camera.getView();
-    QMatrix4x4 projection = camera.getProjection();
+    QMatrix4x4 view = camera.getViewMatrix();
+    QMatrix4x4 projection = camera.getProjectionMatrix();
     QMatrix4x4 MVP = projection * model * view;
     program.setUniformValue("modelMatrix", model);
     program.setUniformValue("MVP", MVP);
@@ -77,11 +77,11 @@ void FlatShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void FlatShader::setCommonUniform(const CameraViewer &camera, const SceneObject &object, const Light &light)
+void FlatShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
 {
     QMatrix4x4 model = object.getModel();
-    QMatrix4x4 view = camera.getView();
-    QMatrix4x4 projection = camera.getProjection();
+    QMatrix4x4 view = camera.getViewMatrix();
+    QMatrix4x4 projection = camera.getProjectionMatrix();
 
     QMatrix4x4 modelView = view * model;
     QMatrix4x4 MVP = projection * modelView;
@@ -113,11 +113,11 @@ void SimpleShader::loadProgram()
         qDebug() << "Error: " << program.log();
 }
 
-void SimpleShader::setCommonUniform(const CameraViewer &camera, const SceneObject &object, const Light &light)
+void SimpleShader::setCommonUniform(const Camera &camera, const SceneObject &object, const Light &light)
 {
     QMatrix4x4 model = object.getModel();
-    QMatrix4x4 view = camera.getView();
-    QMatrix4x4 projection = camera.getProjection();
+    QMatrix4x4 view = camera.getViewMatrix();
+    QMatrix4x4 projection = camera.getProjectionMatrix();
 
     QMatrix4x4 modelView = view * model;
     QMatrix4x4 MVP = projection * modelView;

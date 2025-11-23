@@ -10,12 +10,22 @@ public:
     CameraPose();
     CameraPose(float yaw, float pitch, float distance, QVector3D center);
 
+    void setYaw(float yaw);
+    void setPitch(float pitch);
+    void setDistance(float distance);
+    void setCenter(QVector3D center);
+
+    float getYaw() const;
+    float getPitch() const;
+    float getDistance() const;
+    QVector3D getCenter() const;
+
     QVector3D forward() const;
     QVector3D right() const;
     QVector3D up() const;
     QVector3D position() const;
-    QMatrix4x4 getView() const;
-    QMatrix4x4 getCameraCoordinate() const;
+    QMatrix4x4 getViewMatrix() const;
+    // QMatrix4x4 getCameraCoordinate() const;
 
     float yaw;
     float pitch;

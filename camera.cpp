@@ -1,35 +1,41 @@
 #include "camera.h"
 
-Camera::Camera(): pose(0, M_PI / 8, 2.5, QVector3D(0, 0, 0.5)){
-    verticalAngle = 45;
-    aspectRatio = 1.0;
-    nearPlane = 0.1;
-    farPlane = 30;
+Camera::Camera()
+    :animator(&pose),
+    mouse(&pose)
+{
+    animator.setAnimation(CameraAnimator::AnimationType::Reset, 0);
 }
 
-void Camera::setAspectRatio(float aspectRatio)
+void Camera::handleEvent(QEvent *event)
 {
-    this->aspectRatio = aspectRatio;
+    if (!animator.isRunning()) {
+        mouse.handleEvent(event);
+    }
 }
 
-QMatrix4x4 Camera::getView() const
+void Camera::setAnimation(CameraAnimator::AnimationType animationType)
 {
-    return pose.getView();
+    animator.setAnimation(animationType, 750);
 }
 
-QMatrix4x4 Camera::getProjection() const
+void Camera::timeElapse(int t)
 {
-    QMatrix4x4 projection;
-    projection.perspective(verticalAngle, aspectRatio, nearPlane, farPlane);
-    return projection;
+    animator.updateTime(t);
 }
 
-void Camera::setPose(const CameraPose &pose)
+void Camera::setViewportSize(int width, int height)
 {
-    this->pose = pose;
+    mouse.setViewportSize(width, height);
+    Projection.setAspectRatio(1.0 * width / height);
 }
 
-const CameraPose &Camera::getPose() const
+QMatrix4x4 Camera::getViewMatrix() const
 {
-    return pose;
+    return pose.getViewMatrix();
+}
+
+QMatrix4x4 Camera::getProjectionMatrix() const
+{
+    return Projection.getProjectionMatrix();
 }

@@ -3,12 +3,12 @@
 THEOpenGLWidget::THEOpenGLWidget(QWidget *parent)
     : QOpenGLWidget{parent}, camera(), object(), ground()
 {
-    camera.setWidthAndHeight(width(), height());
+    camera.setViewportSize(width(), height());
     connect(&timer, &QTimer::timeout, this, &THEOpenGLWidget::frameTimeOut);
     timer.start(16); // 大约 60 FPS
 }
 
-CameraViewer &THEOpenGLWidget::getCameraViewer()
+Camera &THEOpenGLWidget::getCameraViewer()
 {
     return camera;
 }
@@ -67,7 +67,7 @@ void THEOpenGLWidget::initializeGL()
 
 void THEOpenGLWidget::resizeGL(int w, int h)
 {
-    camera.setWidthAndHeight(w, h); //更新会有延迟！！！
+    camera.setViewportSize(w, h); //更新会有延迟！！！
     update(); // 这里更新只是发送了一个信号，会在下一轮才更新，会出现卡顿，应该这里直接重绘
 }
 
@@ -115,7 +115,7 @@ bool THEOpenGLWidget::event(QEvent *e)
 
 void THEOpenGLWidget::frameTimeOut()
 {
-    float dt = timer.interval();
+    int dt = timer.interval();
     camera.timeElapse(dt);
     object.timeElapse(dt);
     update();

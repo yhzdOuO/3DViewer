@@ -1,36 +1,26 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include <QVector3D>
-#include <QMatrix4x4>
-#include <QMouseEvent>
-#include <QtMath>
-
-#include "cameraPose.h"
-
-#define defaultDistance 3
-
-// typedef const CameraPose& (*SETFUN)(void);
-// typedef void (*GETFUN) (const CameraPose&);
+#include "cameraAnimator.h"
+#include "cameraMouseCtrl.h"
+#include "cameraProjection.h"
 
 class Camera
 {
 public:
     Camera();
-    /* 操作width和height */
-    void setAspectRatio(float aspectRatio);
-    /* 操作pose */
-    void setPose(const CameraPose& pose);
-    const CameraPose& getPose() const;
-    /* 相机矩阵 */
-    QMatrix4x4 getView() const;
-    QMatrix4x4 getProjection() const;
+    void setViewportSize(int width, int height);
+    QMatrix4x4 getViewMatrix() const;
+    QMatrix4x4 getProjectionMatrix() const;
+    void handleEvent(QEvent *event);
+    void setAnimation(enum CameraAnimator::AnimationType animationType);
+    void timeElapse(int t);
 
 private:
-    /* 相机位置姿态属性 */
+    CameraProjection Projection;
     CameraPose pose;
-    /* 相机属性 */
-    float verticalAngle, aspectRatio, nearPlane, farPlane;
+    CameraAnimator animator;
+    CameraMouseController mouse;
 };
 
 #endif // CAMERA_H
